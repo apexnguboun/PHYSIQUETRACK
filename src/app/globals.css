@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  @apply bg-neutral-950 text-neutral-100 antialiased;
+  /* Respect iOS safe areas (notch / home indicator). */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Prevent iOS from zooming when focusing inputs (font-size >= 16px). */
+input,
+select,
+textarea,
+button {
+  font-size: 16px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3
+      font-semibold transition active:scale-[0.98] disabled:opacity-50
+      disabled:active:scale-100;
+  }
+  .btn-primary {
+    @apply btn bg-brand hover:bg-brand-dark text-white;
+  }
+  .btn-ghost {
+    @apply btn bg-neutral-800 hover:bg-neutral-700 text-neutral-100;
+  }
+  .input {
+    @apply w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 py-3
+      text-neutral-100 placeholder-neutral-500 outline-none
+      focus:border-brand focus:ring-2 focus:ring-brand/40;
+  }
+  .card {
+    @apply rounded-2xl border border-neutral-800 bg-neutral-900/60 p-5;
+  }
+}

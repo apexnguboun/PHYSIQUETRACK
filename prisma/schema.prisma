@@ -1,0 +1,45 @@
+// Prisma schema for PhysiqueTrack
+// SQLite keeps setup to zero — no external database server required.
+// Swap `provider` to "postgresql" and set `url = env("DATABASE_URL")` for production.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  photos       Photo[]
+}
+
+model Photo {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Which bodybuilding pose this shot is for (e.g. "front_double_biceps").
+  pose       String
+
+  // Relative path to the stored image file under /data/uploads.
+  imagePath  String
+
+  // Result of the camera-angle analysis at capture time.
+  angleScore Int      // 0-100 quality score
+  angleOk    Boolean  // whether the angle was deemed appropriate
+  feedback   String   // human-readable feedback shown to the user
+
+  // Optional captured body metrics (JSON string) for future analytics.
+  metrics    String?
+
+  createdAt  DateTime @default(now())
+
+  @@index([userId, pose, createdAt])
+}
