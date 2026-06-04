@@ -1,34 +1,12 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# ===== ไฟล์ที่ไม่ต้องการให้ git เก็บ/อัปโหลด =====
 
-# next.js
-/.next/
-/out/
-next-env.d.ts
-
-# production
-/build
-
-# misc
+# ไฟล์ขยะของระบบปฏิบัติการ / เอดิเตอร์
 .DS_Store
-*.pem
+Thumbs.db
+*.log
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# โฟลเดอร์ของ Node.js (จะมีตอน Phase หลัง ๆ ที่ทำ backend)
+node_modules/
 
-# local env files
+# ไฟล์ตั้งค่าลับ เช่น รหัสผ่าน/คีย์ (จะใช้ตอนทำระบบสมาชิก) — ห้ามขึ้น git
 .env
-.env*.local
-
-# database (SQLite) and uploaded images — keep local data out of git
-/prisma/*.db
-/prisma/*.db-journal
-/data/uploads/*
-!/data/uploads/.gitkeep
-
-# typescript
-*.tsbuildinfo
